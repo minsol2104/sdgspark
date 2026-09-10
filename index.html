@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>오늘의 한 칸 · SDGs</title>
+<title>Today's One Square · SDGs</title>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet">
 <style>
   :root{
@@ -162,7 +162,6 @@
   .corner-logo img{height:34px;display:block;opacity:.92;}
   .final-logo{display:flex;justify-content:center;margin-top:26px;}
   .final-logo img{height:96px;display:block;opacity:.95;}
-
   /* action bead interaction */
   .act{position:relative;--sdg:#888;}
   .act .box{position:relative;overflow:visible;transition:border-color .2s,background .2s;}
@@ -282,8 +281,23 @@
   .cal-sum{font-size:13px;color:#8a8368;text-align:center;margin-top:16px;line-height:1.6;}
   .cal-sum b{color:#26314e;font-family:var(--mono);}
 
+  .langpill{position:absolute;top:64px;right:22px;z-index:5;
+    font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;
+    color:var(--muted);text-decoration:none;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.04);}
+  .langpill:active{transform:scale(.96);}
+
   .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
 </style>
+<script>
+try{
+  var _l=(navigator.language||navigator.userLanguage||'').toLowerCase();
+  if(!sessionStorage.getItem('onekan_lang_ok')){
+    sessionStorage.setItem('onekan_lang_ok','1');
+    if(_l && _l.indexOf('ko')===0){ location.replace('../'); }
+  }
+}catch(e){}
+</script>
 </head>
 <body>
 <div id="app"></div>
@@ -295,70 +309,70 @@ const LOGO_FULL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVQAAAIUCAYAAAB
 const LOGO_ICON = "data:image/png;base64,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";
 
 const SDG = {
-  1:{name:"빈곤 종식",c:"#E5243B"}, 2:{name:"기아 종식",c:"#DDA63A"},
-  3:{name:"건강과 웰빙",c:"#4C9F38"}, 4:{name:"양질의 교육",c:"#C5192D"},
-  5:{name:"성평등",c:"#FF3A21"}, 6:{name:"깨끗한 물",c:"#26BDE2"},
-  7:{name:"청정 에너지",c:"#FCC30B"}, 8:{name:"양질의 일자리",c:"#A21942"},
-  9:{name:"산업·혁신",c:"#FD6925"}, 10:{name:"불평등 완화",c:"#DD1367"},
-  11:{name:"지속가능 도시",c:"#FD9D24"}, 12:{name:"책임감 있는 소비",c:"#BF8B2E"},
-  13:{name:"기후 행동",c:"#3F7E44"}, 14:{name:"해양 생태계",c:"#0A97D9"},
-  15:{name:"육상 생태계",c:"#56C02B"}, 16:{name:"평화·정의",c:"#00689D"},
-  17:{name:"파트너십",c:"#19486A"}
+  1:{name:"No Poverty",c:"#E5243B"}, 2:{name:"Zero Hunger",c:"#DDA63A"},
+  3:{name:"Good Health",c:"#4C9F38"}, 4:{name:"Quality Education",c:"#C5192D"},
+  5:{name:"Gender Equality",c:"#FF3A21"}, 6:{name:"Clean Water",c:"#26BDE2"},
+  7:{name:"Clean Energy",c:"#FCC30B"}, 8:{name:"Decent Work",c:"#A21942"},
+  9:{name:"Industry & Innovation",c:"#FD6925"}, 10:{name:"Reduced Inequalities",c:"#DD1367"},
+  11:{name:"Sustainable Cities",c:"#FD9D24"}, 12:{name:"Responsible Consumption",c:"#BF8B2E"},
+  13:{name:"Climate Action",c:"#3F7E44"}, 14:{name:"Life Below Water",c:"#0A97D9"},
+  15:{name:"Life on Land",c:"#56C02B"}, 16:{name:"Peace & Justice",c:"#00689D"},
+  17:{name:"Partnerships",c:"#19486A"}
 };
 
 const ACTIONS = {
-  1:["안 쓰는 물건 하나 기부","천 원 기부하기","안 쓰는 물건 무료나눔"],
-  2:["오늘 잔반 0 만들기","임박 음식 오늘 소진","남는 음식 나누기"],
-  3:["물 1.5L 마시기","10분 산책·멍때리기","미룬 건강검진 예약"],
-  4:["아는 것 하나 알려주기","무료 강의 하나 듣기","멘토링 찾아보기"],
-  5:["차별 표현 하나 고치기","혐오 댓글 신고하기","성평등 콘텐츠 보기"],
-  6:["양치할 때 물 잠그기","텀블러로 일회용 0개","설거지 물 받아 쓰기"],
-  7:["안 쓰는 플러그 뽑기","냉난방 1도 조절","우리 집 전기원 알기"],
-  8:["내 노동권 확인하기","공정무역 제품 고르기","브랜드 노동환경 보기"],
-  9:["불편함 아이디어로 메모","오픈소스 둘러보기","지역 가게 이용하기"],
-  10:["내 편견 하나 돌아보기","배리어프리 살펴보기","다른 삶 이야기 듣기"],
-  11:["대중교통·자전거 타기","동네 문제 하나 찾기","분리수거 제대로"],
-  12:["충동구매 한 번 멈추기","비닐 대신 에코백","중고부터 검색하기"],
-  13:["가까운 거리 걷기","안 쓰는 멀티탭 끄기","탄소발자국 계산"],
-  14:["일회용 빨대 거절","쓰레기 하나 줍기","미세플라스틱 확인"],
-  15:["종이 한 장 아끼기","식물 하나 돌보기","산림 캠페인 서명"],
-  16:["뉴스 출처 확인하기","허위정보 안 퍼뜨리기","개인정보 설정 점검"],
-  17:["친구에게 공유하기","NGO 하나 팔로우","친구와 함께 실천"]
+  1:["Donate one unused item","Give a small donation","Pass on something for free"],
+  2:["Zero food waste today","Use up expiring food","Share leftover food"],
+  3:["Drink 1.5L of water","Take a 10-min walk","Book that check-up"],
+  4:["Teach someone one thing","Start a free course","Find a mentoring program"],
+  5:["Fix one biased phrase","Report a hateful comment","Watch one gender story"],
+  6:["Turn off the tap","Skip disposable cups","Reuse water once"],
+  7:["Unplug idle devices","Adjust temp by 1°","Learn your energy source"],
+  8:["Know your work rights","Pick a fair-trade item","Check a brand's labor"],
+  9:["Note an improvement idea","Explore open source","Support a local shop"],
+  10:["Question one bias","Spot an access barrier","Hear a different life"],
+  11:["Take transit or bike","Find a local problem","Recycle properly"],
+  12:["Pause one impulse buy","Bring your own bag","Search secondhand first"],
+  13:["Walk a short trip","Switch off a power strip","Check your footprint"],
+  14:["Refuse one straw","Pick up one piece of litter","Check for microplastics"],
+  15:["Save one sheet of paper","Care for a plant","Sign a forest petition"],
+  16:["Verify a source","Don't spread rumors","Check privacy settings"],
+  17:["Share with a friend","Follow an NGO","Act with a friend"]
 };
 
 const PS = {
-  People:{emoji:"🧡",en:"People",kr:"사람",identity:"곁에 있는 사람을\n살피는 사람",sdgs:[1,2,3,4,5]},
-  Planet:{emoji:"🌍",en:"Planet",kr:"지구",identity:"지구를 일상으로\n지키는 사람",sdgs:[6,12,13,14,15]},
-  Prosperity:{emoji:"💡",en:"Prosperity",kr:"번영",identity:"더 나은 방식을\n만드는 사람",sdgs:[7,8,9,10,11]},
-  Peace:{emoji:"⚖️",en:"Peace",kr:"평화",identity:"옳은 걸 옳다고\n말하는 사람",sdgs:[16]},
-  Partnership:{emoji:"🤝",en:"Partnership",kr:"협력",identity:"사람과 사람을\n잇는 사람",sdgs:[17]}
+  People:{emoji:"🧡",en:"People",kr:"People",identity:"Someone who looks after\nthe people beside them",sdgs:[1,2,3,4,5]},
+  Planet:{emoji:"🌍",en:"Planet",kr:"Planet",identity:"Someone who protects the planet\nin everyday life",sdgs:[6,12,13,14,15]},
+  Prosperity:{emoji:"💡",en:"Prosperity",kr:"Prosperity",identity:"Someone who builds\nbetter ways",sdgs:[7,8,9,10,11]},
+  Peace:{emoji:"⚖️",en:"Peace",kr:"Peace",identity:"Someone who says\nwhat's right out loud",sdgs:[16]},
+  Partnership:{emoji:"🤝",en:"Partnership",kr:"Partnership",identity:"Someone who connects\npeople to people",sdgs:[17]}
 };
 
 const QUIZ = [
-  {q:"주말 반나절이 갑자기 비었다.\n제일 끌리는 건?", w:1, opts:[
-    ["동네 봉사활동이나 헌혈하러 간다","People"],
-    ["안 쓰는 물건 중고로 넘기거나 플로깅 한 바퀴","Planet"],
-    ["새로 나온 툴 만지거나 사이드 프로젝트","Prosperity"],
-    ["요즘 이슈 뉴스·다큐 정주행","Peace"],
-    ["친구들 불러모아 뭔가 같이 도모","Partnership"]]},
-  {q:"친구들 사이에서\n나는 보통…", w:1, opts:[
-    ["힘들 때 제일 먼저 찾게 되는, 들어주는 사람","People"],
-    ["\"텀블러 챙겨\" 잔소리하는 환경 지킴이","Planet"],
-    ["\"이렇게 하면 더 효율적이야\" 해결사","Prosperity"],
-    ["\"그건 좀 아니지 않아?\" 따질 거 따지는 사람","Peace"],
-    ["\"다 같이 하자\" 판 깔고 모으는 사람","Partnership"]]},
-  {q:"세상을 딱 하나 바꿀 수 있다면,\n먼저 손대고 싶은 건?", w:1, opts:[
-    ["아무도 소외되지 않는 기본적인 삶의 질","People"],
-    ["망가지는 지구 환경 되돌리기","Planet"],
-    ["누구나 기회를 갖는 공정한 경제·일자리","Prosperity"],
-    ["부패 없고 투명한, 정의로운 사회","Peace"],
-    ["서로 협력하는 글로벌 연대","Partnership"]]},
-  {q:"이상적인 나의\n한 줄 소개는?", w:2, opts:[
-    ["곁에 있는 사람을 살피는 사람","People"],
-    ["지구를 일상으로 지키는 사람","Planet"],
-    ["더 나은 방식을 만드는 사람","Prosperity"],
-    ["옳은 걸 옳다고 말하는 사람","Peace"],
-    ["사람과 사람을 잇는 사람","Partnership"]]}
+  {q:"A free afternoon lands\nin your lap. You're drawn to…", w:1, opts:[
+    ["Volunteering nearby, or donating blood","People"],
+    ["Clearing stuff out to give away — or a litter-pickup walk","Planet"],
+    ["Tinkering with a new tool or side project","Prosperity"],
+    ["Catching up on the news and documentaries","Peace"],
+    ["Rounding up friends to start something together","Partnership"]]},
+  {q:"Among your friends,\nyou're usually…", w:1, opts:[
+    ["the one people come to first when things get hard","People"],
+    ["the one reminding everyone to bring a reusable cup","Planet"],
+    ["the fixer — \"there's a smarter way to do this\"","Prosperity"],
+    ["the one who says \"wait, that's not right\" out loud","Peace"],
+    ["the connector — \"let's all do this together\"","Partnership"]]},
+  {q:"If you could change one thing\nabout the world first?", w:1, opts:[
+    ["A decent quality of life, with no one left behind","People"],
+    ["Reversing the damage we've done to the planet","Planet"],
+    ["A fair economy where everyone gets a real shot","Prosperity"],
+    ["A transparent, just society without corruption","Peace"],
+    ["Real cooperation across borders and communities","Partnership"]]},
+  {q:"Your ideal\none-line bio?", w:2, opts:[
+    ["Someone who looks after the people beside them","People"],
+    ["Someone who protects the planet in everyday life","Planet"],
+    ["Someone who builds better ways of doing things","Prosperity"],
+    ["Someone who says what's right out loud","Peace"],
+    ["Someone who connects people to people","Partnership"]]}
 ];
 
 // seed counts for the collective wheel (by SDG number)
@@ -434,17 +448,17 @@ function render(){
 
 function landing(){
   return `
-   <div class="brand"><b>오늘의 한 칸</b></div>
-   <div class="corner-logo"><img src="${LOGO_ICON}" alt="UNDP Student Ambassadors"></div>
+   <div class="brand"><b>Today's One Square</b></div>
+   <div class="corner-logo"><img src="${LOGO_ICON}" alt="UNDP Student Ambassadors"></div>\n   <a class="langpill" href="../">한국어</a>
    <div class="spacer"></div>
    <div class="wheelwrap">${wheelSVG(248,[3,7,11],{amb:true})}
      <div class="wheel-center"><div class="big" style="font-size:26px">17</div><div class="sub">SDGs</div></div>
    </div>
    <div class="spacer"></div>
-   <h1>17개의 목표,<br>오늘 너의 한 칸은?</h1>
-   <p class="lead">거대한 이야기를 매일 한 조각씩. 1분이면 오늘 네가 켤 빛을 찾아.</p>
+   <h1>17 goals.<br>Which square is yours today?</h1>
+   <p class="lead">One small piece of a huge story, every day. One minute to find the light you'll switch on.</p>
    <div class="stack">
-     <button class="btn" data-go="quiz">시작하기</button>
+     <button class="btn" data-go="quiz">Start</button>
    </div>`;
 }
 
@@ -454,12 +468,12 @@ function quiz(){
   const opts=Q.opts.map((o,i)=>`<button class="opt ${S.picks[S.qi]===i?'sel':''}" data-pick="${i}">${o[0]}</button>`).join('');
   return `
    <div class="topbar">
-     <button class="btn ghost" style="width:auto;padding:6px 2px" data-back>${S.qi>0?'← 이전':'← 처음'}</button>
+     <button class="btn ghost" style="width:auto;padding:6px 2px" data-back>${S.qi>0?'← Back':'← Home'}</button>
      <span class="qnum">0${S.qi+1} / 0${QUIZ.length}</span>
    </div>
    <div class="progress">${dots}</div>
    <h2>${Q.q.replace(/\n/g,'<br>')}</h2>
-   ${Q.w>1?'<div class="qnum" style="margin-top:10px;color:#6b7790">· 이 문항은 유형을 가장 크게 좌우해요</div>':''}
+   ${Q.w>1?'<div class="qnum" style="margin-top:10px;color:#6b7790">· This one counts most toward your type</div>':''}
    <div class="options">${opts}</div>`;
 }
 
@@ -467,7 +481,7 @@ function result(){
   const P=PS[S.result];
   const chips=P.sdgs.map(n=>`<span class="chip"><span class="dot" style="background:${SDG[n].c}"></span>${n} ${SDG[n].name}</span>`).join('');
   return `
-   <div class="eyebrow">너의 유형</div>
+   <div class="eyebrow">Your type</div>
    <div class="spacer"></div>
    <div style="text-align:center">
      <div class="wheelwrap" style="margin-bottom:22px">${wheelSVG(210,P.sdgs)}
@@ -477,9 +491,9 @@ function result(){
      <div class="identity">${P.identity.replace(/\n/g,'<br>')}</div>
    </div>
    <div class="sdgrow" style="justify-content:center">${chips}</div>
-   <p class="lead" style="text-align:center">이 유형에 속한 목표 중, 오늘 네가 실천할 행동 하나를 골라보자.</p>
+   <p class="lead" style="text-align:center">From the goals in your type, pick one action you'll actually do today.</p>
    <div class="spacer"></div>
-   <div class="stack"><button class="btn" data-go="action">행동 고르러 가기</button></div>`;
+   <div class="stack"><button class="btn" data-go="action">Choose my action</button></div>`;
 }
 
 function action(){
@@ -503,15 +517,15 @@ function action(){
   }
   return `
    <div class="topbar">
-     <button class="btn ghost" style="width:auto;padding:6px 2px" data-go="result">← 유형 다시보기</button>
+     <button class="btn ghost" style="width:auto;padding:6px 2px" data-go="result">← My type</button>
      <span class="qnum">${P.emoji} ${P.en}</span>
    </div>
-   <h2>오늘 할 행동 하나,<br>딱 하나만.</h2>
-   <p class="lead">${single?'목표를 눌러 오늘 할 행동을 골라봐.':'끌리는 목표 구슬을 톡 눌러 행동을 살펴봐.'}</p>
+   <h2>One action for today.<br>Just one.</h2>
+   <p class="lead">${single?'Tap the goal to see actions you can do today.':'Tap a goal bubble to see its actions.'}</p>
    <div class="bubbles">${bubbles}</div>
    <div>${panel}</div>
    <div class="spacer" style="min-height:10px"></div>
-   <div class="stack"><button class="btn" data-go="card" ${S.action?'':'disabled'}>이걸로 정했어 →</button></div>`;
+   <div class="stack"><button class="btn" data-go="card" ${S.action?'':'disabled'}>This is the one →</button></div>`;
 }
 function card(){
   const P=PS[S.result];
@@ -520,26 +534,26 @@ function card(){
     ? `linear-gradient(135deg, ${cols[0]} 0%, ${cols[Math.floor(cols.length/2)]} 50%, ${cols[cols.length-1]} 100%)`
     : `linear-gradient(135deg, ${cols[0]} 0%, ${shade(cols[0],-28)} 100%)`;
   return `
-   <div class="eyebrow">완성! 너의 카드</div>
+   <div class="eyebrow">Done! Your card</div>
    <div style="margin-top:18px" class="card">
      <div class="glow" style="background:linear-gradient(155deg, rgba(12,16,32,.22) 0%, rgba(12,16,32,.48) 100%), ${grad}"></div>
      <div class="cc">
-       <div class="ctop"><span>UNDP · 오늘의 한 칸</span><span>${P.en.toUpperCase()}</span></div>
+       <div class="ctop"><span>UNDP · TODAY'S ONE SQUARE</span><span>${P.en.toUpperCase()}</span></div>
        <div class="cemoji">${P.emoji}</div>
        <div class="cident">${P.identity.replace(/\n/g,' ')}</div>
        <div class="cline">
-         <div class="clabel">오늘 나의 한 칸</div>
+         <div class="clabel">MY SQUARE FOR TODAY</div>
          <div class="caction">${S.action}</div>
          <div class="cnote" id="cnote">${S.note? '“'+S.note+'”' : ''}</div>
        </div>
-       <div class="cfoot"><img src="${LOGO_ICON}" alt="" style="height:22px;opacity:.95"> #SDGs &nbsp;#오늘의한칸 &nbsp;#${P.en}</div>
+       <div class="cfoot"><img src="${LOGO_ICON}" alt="" style="height:22px;opacity:.95"> #SDGs &nbsp;#TodaysOneSquare &nbsp;#${P.en}</div>
      </div>
    </div>
-   <textarea class="reflect" id="note" rows="2" placeholder="왜 이걸 골랐어? 한 줄 다짐 (선택)">${S.note}</textarea>
-   <div class="hint">📸 화면 그대로 캡처해서 스토리에 올려줘.<br>네 한 칸이 누군가의 시작이 될 수 있어.</div>
+   <textarea class="reflect" id="note" rows="2" placeholder="Why this one? One-line pledge (optional)">${S.note}</textarea>
+   <div class="hint">📸 Screenshot this and post it to your story.<br>Your square might be someone else's start.</div>
    <div class="spacer"></div>
    <div class="stack">
-     <button class="btn" data-go="collective">모두의 빛 보러 가기 →</button>
+     <button class="btn" data-go="collective">See everyone's light →</button>
    </div>`;
 }
 
@@ -556,19 +570,19 @@ function collective(){
   const top=Object.keys(counts).map(Number).sort((a,b)=>counts[b]-counts[a]).slice(0,6);
   const legend=top.map(n=>`<div class="leg ${n===S.sdg?'you':''}"><span class="dot" style="background:${SDG[n].c}"></span>SDG ${n} <b style="margin-left:auto">${counts[n]}</b></div>`).join('');
   return `
-   <div class="eyebrow">모두의 빛</div>
+   <div class="eyebrow">Everyone's light</div>
    <div class="spacer"></div>
    <div class="wheelwrap">${wheelSVG(252,lit,{opac})}
-     <div class="wheel-center"><div class="big">${total}</div><div class="sub">개의 행동이 약속됐어요</div></div>
+     <div class="wheel-center"><div class="big">${total}</div><div class="sub">actions pledged so far</div></div>
    </div>
    <div class="spacer"></div>
-   <h2 style="text-align:center">네 한 칸이<br>방금 여기 더해졌어.</h2>
-   <p class="lead" style="text-align:center">${S.sdg?`SDG ${S.sdg} · ${SDG[S.sdg].name}`:''} 에 빛이 하나 더 켜졌어.<br>이 부스를 지나간 모두가 함께 만든 그림이야.</p>
+   <h2 style="text-align:center">Your square just<br>joined the picture.</h2>
+   <p class="lead" style="text-align:center">${S.sdg?`SDG ${S.sdg} · ${SDG[S.sdg].name}`:''}  — one more light just switched on.<br>Built by everyone who's passed through this booth.</p>
    <div class="legend">${legend}</div>
-   <div class="stack" style="margin-top:6px"><button class="btn outline" data-go="calendar">📅 나의 기록 달력 보기</button></div>
+   <div class="stack" style="margin-top:6px"><button class="btn outline" data-go="calendar">📅 View my record calendar</button></div>
    <div class="final-logo"><img src="${LOGO_FULL_NAVY}" alt="UNDP Student Ambassadors"></div>
    <div class="spacer"></div>
-   <div class="stack"><button class="btn outline" data-restart>처음부터 다시 (데모)</button></div>`;
+   <div class="stack"><button class="btn outline" data-restart>Start over (demo)</button></div>`;
 }
 
 
@@ -579,7 +593,7 @@ function calendar(){
   const firstDow = new Date(y,m,1).getDay();
   const days = new Date(y,m+1,0).getDate();
   const todayKey = dateKey(new Date());
-  const dows = ['일','월','화','수','목','금','토'];
+  const dows = ['S','M','T','W','T','F','S'];
   let cells = dows.map(d=>`<div class="cal-dow">${d}</div>`).join('');
   for(let i=0;i<firstDow;i++) cells += '<div class="cal-cell empty"></div>';
   let monthCount=0;
@@ -592,23 +606,23 @@ function calendar(){
     cells += `<div class="cal-cell ${isToday?'today':''}"><span class="d">${d}</span>${bub}</div>`;
   }
   const totalCount = Object.keys(rec).length;
-  const sum = totalCount ? `이번 달 <b>${monthCount}</b>일 실천 · 전체 <b>${totalCount}</b>일` : `아직 기록이 없어. 오늘의 한 칸부터 시작해보자!`;
+  const sum = totalCount ? `<b>${monthCount}</b> days this month · <b>${totalCount}</b> days total` : `No records yet — start with today's square!`;
   return `
    <div class="topbar">
-     <button class="btn ghost" style="width:auto;padding:6px 2px" data-go="collective">← 모두의 빛</button>
+     <button class="btn ghost" style="width:auto;padding:6px 2px" data-go="collective">← Everyone's light</button>
      <span class="qnum">🫧</span>
    </div>
-   <div class="eyebrow">이번 달의 구슬</div>
-   <h2>나의 기록</h2>
+   <div class="eyebrow">This month's marbles</div>
+   <h2>My record</h2>
    <div class="cal-head">
      <button class="cal-nav" data-cal="-1">‹</button>
-     <span class="cm">${`${y}년 ${m+1}월`}</span>
+     <span class="cm">${new Date(y,m,1).toLocaleString('en',{month:'long',year:'numeric'})}</span>
      <button class="cal-nav" data-cal="1">›</button>
    </div>
    <div class="cal-grid">${cells}</div>
    <div class="cal-sum">${sum}</div>
    <div class="spacer"></div>
-   <div class="stack"><button class="btn outline" data-restart>처음부터 다시 (데모)</button></div>`;
+   <div class="stack"><button class="btn outline" data-restart>Start over (demo)</button></div>`;
 }
 
 /* ============ HELPERS ============ */
@@ -636,7 +650,6 @@ function bind(){
   });
   app.querySelectorAll('[data-act]').forEach(el=>el.onclick=()=>{
     S.action=el.dataset.act; S.sdg=+el.dataset.sdg;
-    // in-place: keep the pick animation instead of a full re-render
     app.querySelectorAll('.achip').forEach(a=>a.classList.remove('sel'));
     el.classList.add('sel');
     app.querySelectorAll('.bubble').forEach(b=>b.classList.remove('chosen','pick'));
